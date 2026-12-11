@@ -1,7 +1,7 @@
 # final_project
 
 A new Flutter project.
-
+Name: Kumal Prabina
 ## Getting Started
 
 This project is a starting point for a Flutter application.
