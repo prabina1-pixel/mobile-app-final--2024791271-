@@ -1,6 +1,7 @@
 # 🍽️ Recipe Explorer – Flutter Mobile Application
 ## Student Information
 Name: Kumal Prabina
+
 Id: 2024791271
 
 ## 1. Project Overview
