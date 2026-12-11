@@ -20,3 +20,6 @@ Screenshots
 
 Home Page
 ![Home page](screenshots/Screenshot%202026-12-11%20at%201.05.53 PM.png)
+
+Favorites
+![Favorite Page](screenshots/Screenshot%202026-12-11%20at%201.06.55 PM.png)
