@@ -7,7 +7,7 @@ Id: 2024791271
 
 **Recipe Explorer** is a mobile application developed using Flutter and Dart. The application allows users to explore different recipes, search for meals, view recipe details, and save their favorite recipes for future reference.
 
-The main purpose of this application is to help users discover meals easily and access cooking information through a simple and user-friendly mobile interface.
+The main purpose of this application is to help users discover meals easily and access cooking information through a simple and user-friendly mobile view .
 
 The application uses **TheMealDB API** to retrieve recipe information.
 
