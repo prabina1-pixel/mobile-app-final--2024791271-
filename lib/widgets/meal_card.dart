@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../screens/meal_detail_screen.dart';
@@ -29,6 +30,7 @@ class MealCard extends StatelessWidget {
                 width: 112,
                 height: 104,
                 fit: BoxFit.cover,
+                // ignore: unnecessary_underscores
                 errorBuilder: (_, __, ___) => Container(
                   width: 112,
                   height: 104,

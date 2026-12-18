@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'screens/main_navigation.dart';
 
 void main() {
@@ -16,6 +18,18 @@ class RecipeExplorerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Recipe Explorer',
       debugShowCheckedModeBanner: false,
+
+      // Localization configuration
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+
+      supportedLocales: const [
+        Locale('en'),
+      ],
+
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: orange),
@@ -25,14 +39,8 @@ class RecipeExplorerApp extends StatelessWidget {
           foregroundColor: Color(0xFF282321),
           elevation: 0,
         ),
-        // cardTheme: CardTheme(
-        //   elevation: 1,
-        //   color: Colors.white,
-        //   shape: RoundedRectangleBorder(
-        //     borderRadius: BorderRadius.circular(16),
-        //   ),
-        // ),
       ),
+
       home: const MainNavigation(),
     );
   }

@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
@@ -15,6 +16,7 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final MealApi _api = MealApi();
   final TextEditingController _controller = TextEditingController();
+
   Timer? _debounce;
   List<Meal> _results = [];
   bool _loading = false;
@@ -23,6 +25,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   void _onChanged(String value) {
     _debounce?.cancel();
+
     if (value.trim().isEmpty) {
       setState(() {
         _results = [];
@@ -32,13 +35,17 @@ class _SearchScreenState extends State<SearchScreen> {
       });
       return;
     }
+
     _debounce = Timer(const Duration(milliseconds: 500), () {
       _search(value);
     });
   }
 
   Future<void> _search(String value) async {
+    _debounce?.cancel();
+
     if (value.trim().isEmpty) return;
+
     setState(() {
       _loading = true;
       _searched = true;
@@ -46,19 +53,34 @@ class _SearchScreenState extends State<SearchScreen> {
     });
 
     try {
-      final results = await _api.searchMeals(value);
+      final results = await _api.searchMeals(value.trim());
+
       if (!mounted) return;
+
       setState(() {
         _results = results;
         _loading = false;
       });
     } catch (e) {
       if (!mounted) return;
+
       setState(() {
         _error = e.toString();
         _loading = false;
       });
     }
+  }
+
+  void _clearSearch() {
+    _debounce?.cancel();
+    _controller.clear();
+
+    setState(() {
+      _results = [];
+      _loading = false;
+      _searched = false;
+      _error = null;
+    });
   }
 
   @override
@@ -71,7 +93,9 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Search recipes')),
+      appBar: AppBar(
+        title: const Text('Search recipes'),
+      ),
       body: Column(
         children: [
           Padding(
@@ -84,13 +108,26 @@ class _SearchScreenState extends State<SearchScreen> {
               decoration: InputDecoration(
                 hintText: 'Type a meal name, e.g. chicken',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    _controller.clear();
-                    _onChanged('');
-                  },
+
+                // Search and clear buttons
+                suffixIcon: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.search),
+                      tooltip: 'Search recipes',
+                      onPressed: () {
+                        _search(_controller.text);
+                      },
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.clear),
+                      tooltip: 'Clear search',
+                      onPressed: _clearSearch,
+                    ),
+                  ],
                 ),
+
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
@@ -100,9 +137,12 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
+
           Expanded(
             child: _loading
-                ? const LoadingView(message: 'Searching meals...')
+                ? const LoadingView(
+                    message: 'Searching meals...',
+                  )
                 : _error != null
                     ? ErrorView(
                         message: _error!,
@@ -120,8 +160,9 @@ class _SearchScreenState extends State<SearchScreen> {
                                 subtitle: 'Try another meal name.',
                               )
                             : ListView.builder(
-                                padding:
-                                    const EdgeInsets.fromLTRB(12, 0, 12, 20),
+                                padding: const EdgeInsets.fromLTRB(
+                                  12, 0, 12, 20,
+                                ),
                                 itemCount: _results.length,
                                 itemBuilder: (_, index) =>
                                     MealCard(meal: _results[index]),

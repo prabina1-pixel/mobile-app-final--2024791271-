@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/favorites_storage.dart';

@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../services/meal_api.dart';
@@ -82,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: Image.network(
                             category.thumbnail,
                             fit: BoxFit.cover,
+                            // ignore: unnecessary_underscores
                             errorBuilder: (_, __, ___) => Container(
                               color: Colors.orange.shade50,
                               child: const Icon(Icons.restaurant, size: 48),

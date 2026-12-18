@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
@@ -90,6 +91,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                 child: Image.network(
                   meal.thumbnail,
                   fit: BoxFit.cover,
+                  // ignore: unnecessary_underscores
                   errorBuilder: (_, __, ___) => Container(
                     color: Colors.orange.shade50,
                     child: const Icon(Icons.restaurant, size: 60),
