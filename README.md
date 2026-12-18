@@ -237,3 +237,4 @@ Meal list
 Favorites
 ![Favorite Page](screenshots/Screenshot%202026-12-11%20at%201.08.30 PM.png)
 ![Favorite Page](screenshots/Screenshot%202026-12-11%20at%201.09.03 PM.png)
+
